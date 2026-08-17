@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Admin Dashboard</title></head>
+<body>
+<h1>Admin Dashboard 👑</h1>
+<a href="{{ url_for('logout') }}">Logout</a>
+
+<h2>Set Classes per Week</h2>
+<form method="POST">
+    <input type="hidden" name="form_type" value="update_classes">
+    <table border="1">
+        <tr><th>Subject</th><th>Teacher</th><th>Classes per Week</th></tr>
+        {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.name }}</td>
+                <td>{{ subject.teacher_name or 'No teacher assigned' }}</td>
+                <td><input type="number" min="0" name="classes_{{ subject.id }}" value="{{ classes_per_week.get(subject.id, 0) }}"></td>
+            </tr>
+        {% endfor %}
+    </table>
+    <button type="submit">Save Classes Per Week</button>
+</form>
+
+<hr>
+
+<h2>Generate Timetable Automatically</h2>
+<form method="POST">
+    <input type="hidden" name="form_type" value="generate_timetable">
+    <button type="submit">Generate Timetable</button>
+</form>
+
+<hr>
+
+<h2>Manual Timetable Management</h2>
+<form method="POST">
+    <input type="hidden" name="form_type" value="manual_add">
+    <label>Day:
+        <select name="day" required>
+            {% for d in days %}
+            <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Time Slot:
+        <select name="time_slot" required>
+            {% for t in times %}
+            <option value="{{ t }}">{{ t }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Subject:
+        <select name="subject_id" required>
+            {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Add/Update Slot</button>
+</form>
+
+<hr>
+
+<h2>Current Timetable</h2>
+<table border="1">
+    <tr>
+        <th>Time/Day</th>
+        {% for day in days %}
+        <th>{{ day }}</th>
+        {% endfor %}
+    </tr>
+    {% for time in times %}
+    <tr>
+        <td>{{ time }}</td>
+        {% for day in days %}
+        <td>
+            <b>{{ timetable.get((day, time), {}).get('subject', '-') }}</b><br>
+            <i>{{ timetable.get((day, time), {}).get('teacher', '-') }}</i>
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

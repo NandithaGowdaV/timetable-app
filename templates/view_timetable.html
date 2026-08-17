@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Timetable</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        td.break {
+            background-color: #f4cccc;
+            font-weight: bold;
+        }
+        td.filled {
+            background-color: #d9ead3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Weekly Timetable</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <hr>
+
+    <table>
+        <tr>
+            <th>Day / Time</th>
+            {% for time in times %}
+                <th>{{ time }}</th>
+            {% endfor %}
+        </tr>
+        {% for day in days %}
+        <tr>
+            <th>{{ day }}</th>
+            {% for time in times %}
+                {% if (day, time) in break_slots %}
+                    <td class="break">Break</td>
+                {% elif timetable.get((day, time)) %}
+                    <td class="filled">
+                        {{ timetable[(day, time)].subject }}<br>
+                        <small>{{ timetable[(day, time)].teacher }}</small>
+                    </td>
+                {% else %}
+                    <td></td>
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

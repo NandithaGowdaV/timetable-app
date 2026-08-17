@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Student Dashboard</title></head>
+<body>
+<h1>Student Dashboard 🎓</h1>
+<a href="{{ url_for('logout') }}">Logout</a>
+
+<h2>View Timetable</h2>
+<table border="1">
+    <tr>
+        <th>Time/Day</th>
+        {% for day in days %}
+        <th>{{ day }}</th>
+        {% endfor %}
+    </tr>
+    {% for time in times %}
+    <tr>
+        <td>{{ time }}</td>
+        {% for day in days %}
+        <td>
+            <b>{{ timetable.get((day, time), {}).get('subject', '-') }}</b><br>
+            <i>{{ timetable.get((day, time), {}).get('teacher', '-') }}</i>
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
